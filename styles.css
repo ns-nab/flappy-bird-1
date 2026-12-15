@@ -1,0 +1,42 @@
+:root{color-scheme:dark;--bg:#05030f;--ink:#f4f0ff;--cy:#3ef6ff;--mg:#ff3ec8;--yl:#ffe14d}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#1a0838 0%,var(--bg) 60%);color:var(--ink);font:16px/1.4 Orbitron,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:grid;place-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:relative;overflow:hidden;border-radius:14px;box-shadow:0 0 0 1px rgba(62,246,255,.35),0 0 40px rgba(255,62,200,.25)}
+@media (max-width:520px){#stage{border-radius:0;box-shadow:none}}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ui{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;text-align:center}
+#score{position:absolute;top:34px;left:0;right:0;font-weight:900;font-size:58px;line-height:1;color:#fff;text-shadow:0 0 8px var(--cy),0 0 22px var(--cy);font-variant-numeric:tabular-nums}
+#score.pop{animation:pop .18s ease-out}
+@keyframes pop{50%{transform:scale(1.18)}}
+.panel{position:absolute;left:30px;right:30px;padding:22px 18px;border-radius:18px;background:rgba(10,4,30,.72);border:1.5px solid rgba(62,246,255,.7);box-shadow:0 0 18px rgba(62,246,255,.35),inset 0 0 18px rgba(255,62,200,.15)}
+h1{margin:0;font-weight:900;font-size:44px;line-height:1.05;color:#fff;text-shadow:0 0 6px var(--mg),0 0 18px var(--mg),0 0 38px var(--mg)}
+h1 span{display:block;color:#eaffff;text-shadow:0 0 6px var(--cy),0 0 18px var(--cy),0 0 38px var(--cy)}
+#title{top:52px;background:none;border:0;box-shadow:none}
+#title p{margin:14px 0 0;font:500 13px/1.5 system-ui,sans-serif;color:#cfc6ff}
+.best{margin-top:12px;font-size:14px;color:var(--yl);text-shadow:0 0 10px rgba(255,225,77,.6)}
+#tap{position:absolute;left:0;right:0;top:calc(42% + 58px);font-weight:700;font-size:18px;color:#fff;text-shadow:0 0 10px var(--cy);animation:blink 1.1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+#over{top:27%}
+h2{margin:0 0 14px;font-weight:900;font-size:30px;color:#fff;text-shadow:0 0 8px var(--mg),0 0 22px var(--mg)}
+.row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 6px;border-top:1px solid rgba(62,246,255,.2);font-size:14px;color:#cfc6ff}
+.row b{font-size:30px;font-weight:900;color:#fff;text-shadow:0 0 10px var(--cy)}
+#nb{display:inline-block;margin:10px 0 2px;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;color:#1a0626;background:var(--yl);box-shadow:0 0 16px rgba(255,225,77,.7)}
+#again{margin:14px 0 0;font-weight:700;font-size:16px;color:#fff;text-shadow:0 0 10px var(--cy);opacity:.25;transition:opacity .2s}
+#again.on{opacity:1;animation:blink 1.1s ease-in-out infinite}
+#paused{top:38%;font-weight:700;font-size:18px}
+#mute{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(62,246,255,.6);background:rgba(10,4,30,.6);color:var(--cy);display:grid;place-items:center;pointer-events:auto;cursor:pointer;padding:0}
+#mute:focus-visible{outline:2px solid var(--yl);outline-offset:2px}
+#mute svg{width:22px;height:22px}
+[hidden]{display:none!important}
+#rot{display:none;position:fixed;inset:0;place-items:center;text-align:center;padding:24px;font-weight:700;font-size:18px;background:var(--bg);color:#fff;text-shadow:0 0 10px var(--cy)}
+#rot svg{width:64px;height:64px;margin-bottom:14px}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){#rot{display:grid}#stage{display:none}}
+#paused small{font-size:13px;color:#cfc6ff}
+.install{pointer-events:auto;margin-top:16px;min-height:44px;padding:10px 22px;border-radius:99px;border:1.5px solid var(--cy);background:rgba(62,246,255,.12);color:#fff;font:700 14px Orbitron,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 14px rgba(62,246,255,.35)}
+.install:focus-visible{outline:2px solid var(--yl);outline-offset:2px}
+.hint{margin:14px 0 0;font:500 12px/1.4 system-ui,sans-serif;color:#cfc6ff}
+.hint b{color:#fff}
+#installbar{position:absolute;left:20px;right:20px;bottom:82px}
+#title[hidden]~#installbar{display:none}

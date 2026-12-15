@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Neon Trust</title>
+<meta name="description" content="Neon Trust is a one-tap arcade game: fire your rocket's thrusters and slip through the gaps between glowing asteroid columns. Installable and playable offline.">
+<meta name="theme-color" content="#07041a">
+<meta name="color-scheme" content="dark">
+
+<!-- PWA -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Neon Trust">
+
+<!-- Social preview -->
+<meta property="og:title" content="Neon Trust">
+<meta property="og:description" content="Tap to thrust. Dodge the asteroid columns. How far can you fly?">
+<meta property="og:image" content="/icons/icon-512.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" crossorigin="anonymous">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="ui">
+    <div id="score" hidden>0</div>
+    <div id="title" class="panel">
+      <h1>Neon <span>Trust</span></h1>
+      <p>Tap, click or press Space to fire the thrusters.<br>Slip through the gaps in the asteroid columns.</p>
+      <div class="best">Best <b id="best0">0</b></div>
+    </div>
+    <div id="installbar">
+      <button id="install" class="install" type="button" hidden>Install app</button>
+      <p id="ioshint" class="hint" hidden>To install: tap Share, then <b>Add to Home Screen</b></p>
+    </div>
+    <div id="tap">Tap to launch</div>
+    <div id="over" class="panel" hidden>
+      <h2>Crashed</h2>
+      <div class="row"><span>Score</span><b id="fs">0</b></div>
+      <div class="row"><span>Best</span><b id="fb">0</b></div>
+      <div id="nb" hidden>New best!</div>
+      <p id="again">Tap to fly again</p>
+    </div>
+    <div id="paused" class="panel" hidden>Paused<br><small>Tap to resume</small></div>
+    <button id="mute" type="button" aria-label="Mute sound"></button>
+  </div>
+</div>
+<div id="rot"><div><svg viewBox="0 0 24 24" fill="none" stroke="#3ef6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><br>Turn your phone upright to play</div></div>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;text-align:center">Neon Trust needs JavaScript to run.</p></noscript>
+
+<script src="/game.js"></script>
+<script src="/pwa.js"></script>
+</body>
+</html>
